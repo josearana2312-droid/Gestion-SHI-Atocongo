@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gestión de seguridad en Planta UNACEM</title>
+<meta name="description" content="Portal público de las áreas de la Sub Gerencia de Seguridad e Higiene Industrial de UNACEM.">
+<meta name="theme-color" content="#13283a">
+<link rel="icon" type="image/png" href="img/logo-unacem.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+<style>
+/* Portal público de áreas (mismo estilo que el portal: azul #13283a, rojo #ed1c24, Inter). */
+:root {
+  --red: #ed1c24;
+  --red-ink: #c4141b;
+  --navy: #13283a;
+  --navy-2: #1d3a52;
+  --bg: #f3f6f8;
+  --ink: #152333;
+  --line: #dfe5e9;
+  --muted: #6b7785;
+  --shadow: 0 10px 28px rgba(26, 42, 55, .10);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: Inter, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; min-height: 100vh; display: flex; flex-direction: column; }
+img { max-width: 100%; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+
+.topbar { background: var(--navy); color: #fff; display: flex; align-items: center; gap: 14px; padding: 12px 24px; border-bottom: 5px solid var(--red); }
+.topbar img { width: 50px; height: 50px; object-fit: contain; background: #fff; border-radius: 9px; }
+.topbar b { display: block; font-size: 21px; line-height: 1.1; }
+.topbar small { display: block; color: #bac6cf; font-size: 13.5px; }
+
+.stage { flex: 1; display: grid; grid-template-columns: minmax(220px, 34%) minmax(0, 1fr); gap: 24px; align-items: center; width: 100%; max-width: 1400px; margin: 0 auto; padding: 28px 28px 20px; }
+.mascot { display: flex; justify-content: center; align-items: flex-end; position: relative; }
+.mascot::before { content: ""; position: absolute; left: 8%; right: 8%; bottom: 2%; height: 72%; background: radial-gradient(ellipse at center, rgba(237,28,36,.16), rgba(237,28,36,0) 70%); z-index: 0; }
+.mascot img { position: relative; z-index: 1; width: 100%; max-width: 380px; max-height: 78vh; object-fit: contain; filter: drop-shadow(0 14px 18px rgba(19,40,58,.22)); }
+
+.content { text-align: center; }
+.content h1 { margin: 0; font-size: clamp(30px, 3.6vw, 52px); font-weight: 900; letter-spacing: .02em; text-align: left; color: var(--navy); line-height: 1.05; }
+.content h1::after { content: ""; display: block; width: 110px; height: 6px; background: var(--red); border-radius: 6px; margin: 16px 0 0; }
+.vida { display: block; width: 230px; margin: 26px auto 34px; }
+.headrow { display: flex; align-items: center; justify-content: center; gap: 34px; margin-bottom: 34px; }
+.headrow .vida { width: 190px; margin: 0; }
+.box.wide { grid-column: 1 / -1; min-height: 170px; }
+
+.boxes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.box .full { font-size: 14px; font-weight: 600; color: var(--muted); line-height: 1.35; }
+.box .sig { font-size: 30px; font-weight: 900; letter-spacing: .06em; color: var(--navy); line-height: 1; }
+.box { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; min-height: 230px; padding: 26px 18px 22px; border-radius: 16px; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow); text-decoration: none; color: var(--ink); border-top: 7px solid var(--navy); }
+.box .ic { width: 68px; height: 68px; border-radius: 50%; display: grid; place-items: center; background: var(--navy); color: #fff; }
+.box .ic svg { width: 34px; height: 34px; }
+.box b { font-size: 18.5px; line-height: 1.3; }
+.box .go { font-size: 14px; font-weight: 700; color: var(--red-ink); display: inline-flex; align-items: center; gap: 6px; }
+a.box { border-top-color: var(--red); transition: transform .15s ease, box-shadow .15s ease; }
+a.box .ic { background: var(--red); }
+a.box:hover { transform: translateY(-4px); box-shadow: 0 16px 34px rgba(26,42,55,.16); }
+.box.soon { cursor: default; }
+.box.soon .ic { background: #8a97a4; }
+.box.soon .go { color: var(--muted); }
+.badge { position: absolute; top: 12px; right: 12px; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 3px 9px; border-radius: 99px; background: #e7edf3; color: var(--navy); }
+
+.foot { text-align: center; color: var(--muted); font-size: 13.5px; padding: 14px 16px 20px; }
+
+@media (max-width: 1000px) {
+  .stage { grid-template-columns: 1fr; padding: 22px 16px; gap: 10px; }
+  .mascot img { max-width: 210px; max-height: 300px; }
+  .boxes { grid-template-columns: 1fr; gap: 14px; }
+  .box { min-height: 0; flex-direction: row; justify-content: flex-start; text-align: left; padding: 18px 16px; gap: 14px; }
+  .box .ic { width: 54px; height: 54px; flex: none; }
+  .box .ic svg { width: 28px; height: 28px; }
+  .box > span.txt { display: flex; flex-direction: column; gap: 4px; }
+  .box b { font-size: 16.5px; }
+  .badge { top: 8px; right: 10px; }
+  .box.soon { padding-top: 36px; }
+  .vida { width: 180px; margin: 20px auto 24px; }
+  .headrow { flex-wrap: wrap; gap: 16px; margin-bottom: 22px; }
+  .content h1 { text-align: center; }
+  .content h1::after { margin: 16px auto 0; }
+  .headrow .vida { width: 140px; margin: 0; }
+  .box.wide { grid-column: auto; min-height: 0; }
+}
+@media (min-width: 1001px) { .box > span.txt { display: flex; flex-direction: column; align-items: center; gap: 10px; } }
+@media (max-width: 700px) { .topbar { padding: 10px 16px; } .topbar b { font-size: 18px; } }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <img src="img/logo-unacem.png" alt="UNACEM">
+  <span><b>UNACEM</b><small>Sub Gerencia de Seguridad e Higiene Industrial</small></span>
+</header>
+
+<main class="stage">
+  <div class="mascot"><img src="img/mascota-unacem.png" alt="Mascota de seguridad UNACEM saludando"></div>
+
+  <div class="content">
+    <div class="headrow"><h1>GESTIÓN DE SEGURIDAD EN PLANTA</h1><img class="vida" src="img/vida-primero.png" alt="Vida Primero"></div>
+
+    <nav class="boxes" aria-label="Divisiones">
+      <div class="box soon"><span class="badge">Próximamente</span>
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg></span>
+        <span class="txt"><span class="sig">DMMA</span><span class="full">División de Mantenimiento Mecánico Atocongo</span></span>
+      </div>
+      <a class="box" href="dmea.html">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg></span>
+        <span class="txt"><span class="sig">DMEA</span><span class="full">División de Mantenimiento Eléctrico Atocongo</span><span class="go">Cronograma de inspecciones →</span></span>
+      </a>
+      <div class="box soon"><span class="badge">Próximamente</span>
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg></span>
+        <span class="txt"><span class="sig">DMPA</span><span class="full">División de Mantenimiento Preventivo Atocongo</span></span>
+      </div>
+      <div class="box soon"><span class="badge">Próximamente</span>
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg></span>
+        <span class="txt"><span class="sig">DIA</span><span class="full">División de Ingeniería Atocongo</span></span>
+      </div>
+      <a class="box wide" href="lecciones-inspecciones.html">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 12.5l2 2 4-4M9 17.5h6"/></svg></span>
+        <span class="txt"><b>Lecciones aprendidas de inspecciones en contratistas</b><span class="go">Ingresar →</span></span>
+      </a>
+    </nav>
+  </div>
+</main>
+
+<footer class="foot">UNACEM · Gestión de seguridad en Planta</footer>
+</body>
+</html>
